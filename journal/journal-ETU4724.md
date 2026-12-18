@@ -16,12 +16,12 @@ Une ligne par tâche (ou par correction importante).
 |---|---|---|---|---|
 | 18-12-2026 | T1 : route POST /reserver | afcab52 | | à faire par B |
 | 18-12-2026 | T2 : validation R1 et R2 | cb2a9b6 | N1-01 à N1-14 | à faire par B |
-| | | | | |
+| 18-12-2026 | T1 : branchement de R3 et R4 (code de B) | <hash> | N1-15 à N1-24 | j'ai relu T3 de B : fonctions marchent, remarques transmises |
 
 ## Difficultés rencontrées
 
-(Un problème, la cause trouvée, la solution.)
+tsy mitovy fanoratana variable
 
 ## Apprentissages
 
-(Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+manao conventions alohan manomboka
