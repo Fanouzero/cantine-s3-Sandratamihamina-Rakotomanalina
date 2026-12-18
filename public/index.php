@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 use App\Disponibilite;
+use App\Prix;          // T5 : classe du calcul du montant (src/Prix.php)
 use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
@@ -76,7 +77,11 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
-    // Enregistre la reservation avec un montant de 0 pour le moment
+    $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+    $stmt->execute([':code' => $menu]);
+    $prix = (int) $stmt->fetchColumn();
+
+    $montant = Prix::calculerMontant((int) $couverts, $prix, $dateJour, $debut, $fin);
     $stmt = $pdo->prepare(
         'INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
@@ -89,14 +94,14 @@ Flight::route('POST /reserver', function () {
         ':couverts' => (int) $couverts,
         ':debut' => $debut,
         ':fin' => $fin,
-        ':montant' => 0,
+        ':montant' => $montant, 
         ':statut' => 'confirmee',
         ':date_reservation' => $dateJour,
     ]);
 
-    // Affiche le message de succes avec le numero de la reservation
     $numero = $pdo->lastInsertId();
-    afficherAccueil($pdo, 'Reservation numero ' . $numero . ' enregistree pour ' . trim($client) . '.', 'succes', [], $dateJour);
+    afficherAccueil($pdo, 'Reservation numero ' . $numero . ' enregistree pour ' . trim($client)
+        . '. Montant : ' . number_format($montant, 0, '', ' ') . ' Ar.', 'succes', [], $dateJour);
 });
 
 Flight::start();
