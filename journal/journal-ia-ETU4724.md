@@ -13,8 +13,7 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 1 | 18-12-2026 | ChatGPT | Comprendre R8 et preparer la fonction d'annulation. | Proposition utilisee comme base, puis a corriger. | Comparaison avec ENONCE.md et schema.sql. | d3e7d64 |
 
 ## Bilan personnel
 
