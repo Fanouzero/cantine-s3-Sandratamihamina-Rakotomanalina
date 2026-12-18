@@ -84,6 +84,8 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 -T3 (B) : R3 et R4 sont dans src/Disponibilite.php pour mieux nous reperer et savoir ou sont les fonction que j ai cree ,comme dificulte je savais pas l 'alternative de this de java sur php j'ai donc demande a gemini si c'etait possible.
 
+T5 (B) : le calcul du montant est dans src/Prix.php, dans une fonction calculerMontant,le montant est calcule après les contrôles R1 à R4, puis enregistre dans la colonne montant et affiche dans le message de succes
+
 ---
 
 ## Réponses aux questions de réflexion
@@ -96,6 +98,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1.
-2.
-3.
+1. Y a risque d'erreur si on fait float il ne donne la reponse correcte parfois
+2. Pour garder une historique et voir qui ont annule
+3. Les tests donnent le meme resultat a chaque fois, puisque tous les jeux d'essai utilisent 2026-03-02

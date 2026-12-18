@@ -15,7 +15,7 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 | --- | --- | --- | --- | --- |
 | 2026-12-18 | T3 | 45b8ca2 | N1-15,N1-16,N1-18,N1-24 | A |
-| | | | | |
+| 2026-12-18 | T5 | 04f8619 | N2-01 à N2-09 | A(il a relu) |
 | | | | | |
 
 ## Difficultés rencontrées
@@ -25,3 +25,5 @@ Une ligne par tâche (ou par correction importante).
 ## Apprentissages
 
 (Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+
+- Utilise php comme une oriente objet
