@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -35,7 +36,7 @@ function afficherAccueil(PDO $pdo, string $message, string $type, array $saisie,
     ]);
 }
 
-// T1 : enregistrement d'une réservation.
+// T1 : enregistrement d'une réservation après contrôle des règles.
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
 
@@ -48,7 +49,19 @@ Flight::route('POST /reserver', function () {
     $fin = (string) ($donnees['date_fin'] ?? '');
     $dateJour = (string) ($donnees['date_jour'] ?? '');
 
-    // Les contrôles des règles seront ajoutés ici (T2 puis T3).
+    // Contrôles dans l'ordre : R1, puis R2. Le premier refus s'affiche seul.
+    $erreur = Validation::controlerSaisies($pdo, $client, $menu, $couverts);
+    if ($erreur === null) {
+        $erreur = Validation::controlerDates($debut, $fin, $dateJour);
+    }
+
+    // R3 et R4 : à brancher ici quand T3 (B) sera poussé.
+
+    // Un refus n'enregistre rien : on réaffiche la page avec la saisie.
+    if ($erreur !== null) {
+        afficherAccueil($pdo, $erreur, 'erreur', $donnees, $dateJour);
+        return;
+    }
 
     // Enregistrement (requête préparée). Montant à 0 jusqu'au niveau 2.
     $stmt = $pdo->prepare(
