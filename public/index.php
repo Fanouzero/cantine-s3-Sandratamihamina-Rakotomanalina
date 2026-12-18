@@ -104,4 +104,86 @@ Flight::route('POST /reserver', function () {
         . '. Montant : ' . number_format($montant, 0, '', ' ') . ' Ar.', 'succes', [], $dateJour);
 });
 
+<<<<<<< Updated upstream
 Flight::start();
+=======
+// T6 - R8 : annulation avec remboursement
+Flight::route('POST /annuler/@id', function ($id) {
+    $pdo = Database::connexion();
+
+    $donnees = Flight::request()->data->getData();
+    $dateJour = (string) ($donnees['date_jour'] ?? '');
+
+    $dateDebutJour = DateTime::createFromFormat('!Y-m-d', $dateJour);
+
+    if (
+        $dateDebutJour === false
+        || $dateDebutJour->format('Y-m-d') !== $dateJour
+    ) {
+        afficherAccueil($pdo, 'R8 : date du jour invalide.', 'erreur', [], $dateJour);
+        return;
+    }
+
+    // Recherche de la reservation
+    $stmt = $pdo->prepare('SELECT * FROM reservations WHERE id = :id');
+    $stmt->execute([':id' => $id]);
+    $reservation = $stmt->fetch();
+
+    if ($reservation === false) {
+        afficherAccueil($pdo, 'R8 : reservation inconnue.', 'erreur', [], $dateJour);
+        return;
+    }
+
+    // Verifie le statut
+    if ($reservation['statut'] === 'annulee') {
+        afficherAccueil($pdo, 'R8 : reservation deja annulee.', 'erreur', [], $dateJour);
+        return;
+    }
+
+    // Calcule le nombre de jours avant le debut
+    $dateDebut = new DateTime($reservation['date_debut']);
+    $ecart = (int) $dateDebutJour->diff($dateDebut)->format('%r%a');
+
+    if ($ecart < 0) {
+        afficherAccueil($pdo, 'R8 : reservation deja commencee.', 'erreur', [], $dateJour);
+        return;
+    }
+
+    // Calcule le remboursement
+    if ($ecart >= 7) {
+        $pourcentage = 100;
+    } elseif ($ecart >= 3) {
+        $pourcentage = 50;
+    } else {
+        $pourcentage = 0;
+    }
+
+    $remboursement = intdiv((int) $reservation['montant'] * $pourcentage, 100);
+
+    // Enregistre l'annulation
+    $stmt = $pdo->prepare(
+        "UPDATE reservations
+         SET statut = 'annulee',
+             date_annulation = :date_annulation,
+             remboursement = :remboursement
+         WHERE id = :id"
+    );
+
+    $stmt->execute([
+        ':date_annulation' => $dateJour,
+        ':remboursement' => $remboursement,
+        ':id' => $id,
+    ]);
+
+    afficherAccueil(
+        $pdo,
+        'Reservation annulee. Remboursement : ' . number_format($remboursement, 0, '', ' ') . ' Ar.',
+        'succes',
+        [],
+        $dateJour
+    );
+});
+
+
+Flight::start();
+>>>>>>> Stashed changes
