@@ -90,9 +90,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1.
-2.
-3.
+1. Les controles HTML aident a saisir les bonnes donnees, mais PHP doit aussi les verifier.
+2. Les reservations annulees ne sont pas comptees dans les places occupees.
+3. L'ordre permet d'afficher une seule erreur a la fois.
 
 ### Niveau 2
 
