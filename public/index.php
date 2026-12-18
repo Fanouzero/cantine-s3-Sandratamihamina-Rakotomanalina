@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Disponibilite;
 use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
@@ -23,7 +24,9 @@ Flight::route('GET /', function () {
     ]);
 });
 
-// Réaffiche la page d'accueil avec un message (même contenu que la route GET /).
+// Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+
+// Affiche de nouveau la page d'accueil avec un message, comme la route GET /
 function afficherAccueil(PDO $pdo, string $message, string $type, array $saisie, string $dateJour): void
 {
     Flight::render('accueil', [
@@ -36,11 +39,11 @@ function afficherAccueil(PDO $pdo, string $message, string $type, array $saisie,
     ]);
 }
 
-// T1 : enregistrement d'une réservation après contrôle des règles.
+// Enregistre une reservation si toutes les regles sont respectees
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
 
-    // Lecture du formulaire : texte vide si un champ est absent.
+    // Lit les champs du formulaire, texte vide si un champ est absent
     $donnees = Flight::request()->data->getData();
     $client = (string) ($donnees['client'] ?? '');
     $menu = (string) ($donnees['menu'] ?? '');
@@ -49,21 +52,31 @@ Flight::route('POST /reserver', function () {
     $fin = (string) ($donnees['date_fin'] ?? '');
     $dateJour = (string) ($donnees['date_jour'] ?? '');
 
-    // Contrôles dans l'ordre : R1, puis R2. Le premier refus s'affiche seul.
+    // R1 : nom, couverts et menu
     $erreur = Validation::controlerSaisies($pdo, $client, $menu, $couverts);
+
+    // R2 : dates, la suite n'est controlee que si la regle precedente est respectee
     if ($erreur === null) {
         $erreur = Validation::controlerDates($debut, $fin, $dateJour);
     }
 
-    // R3 et R4 : à brancher ici quand T3 (B) sera poussé.
+    // R3 : delai de preparation, fonction ecrite par B
+    if ($erreur === null) {
+        $erreur = Disponibilite::verifierDelai($dateJour, $debut);
+    }
 
-    // Un refus n'enregistre rien : on réaffiche la page avec la saisie.
+    // R4 : disponibilite, fonction ecrite par B
+    if ($erreur === null) {
+        $erreur = Disponibilite::verifierDisponibilite($pdo, $debut, $fin, (int) $couverts);
+    }
+
+    // En cas de refus, affiche le message et la saisie sans rien enregistrer
     if ($erreur !== null) {
         afficherAccueil($pdo, $erreur, 'erreur', $donnees, $dateJour);
         return;
     }
 
-    // Enregistrement (requête préparée). Montant à 0 jusqu'au niveau 2.
+    // Enregistre la reservation avec un montant de 0 pour le moment
     $stmt = $pdo->prepare(
         'INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
@@ -81,8 +94,9 @@ Flight::route('POST /reserver', function () {
         ':date_reservation' => $dateJour,
     ]);
 
+    // Affiche le message de succes avec le numero de la reservation
     $numero = $pdo->lastInsertId();
-    afficherAccueil($pdo, 'Réservation n° ' . $numero . ' enregistrée pour ' . trim($client) . '.', 'succes', [], $dateJour);
+    afficherAccueil($pdo, 'Reservation numero ' . $numero . ' enregistree pour ' . trim($client) . '.', 'succes', [], $dateJour);
 });
 
 Flight::start();
