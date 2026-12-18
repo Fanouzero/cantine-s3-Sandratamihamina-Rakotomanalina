@@ -3,11 +3,11 @@
 ## Le binôme
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| --- | --- | --- | --- |
+| Étudiant A | SANDRATAMIHAMINA Fanomezantsoa Lovatiana Herscheil | ETU | 4724 |
+| Étudiant B | RAKOTOMANALINA Mija | ETU | 4675 |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : <https://github.com/Fanouzero/cantine-s3-Sandratamihamina-Rakotomanalina>
 
 ---
 
@@ -82,18 +82,20 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 (Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
 
+-T3 (B) : R3 et R4 sont dans src/Disponibilite.php pour mieux nous reperer et savoir ou sont les fonction que j ai cree ,comme dificulte je savais pas l 'alternative de this de java sur php j'ai donc demande a gemini si c'etait possible.
+
 ---
 
 ## Réponses aux questions de réflexion
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1.
+2.
+3.
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1.
+2.
+3.

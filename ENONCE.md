@@ -13,7 +13,7 @@ Un petit site existe déjà. Il n'a qu'**une seule page** : un formulaire de ré
 **Votre travail** : modifier ce projet de départ pour ajouter les règles de gestion **R1 à R8**, en deux niveaux, puis livrer le résultat sur un dépôt Git public.
 
 | Niveau | Thème | Règles |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Valider les saisies et vérifier la disponibilité | R1, R2, R3, R4 |
 | 2 | Calculer le prix, puis annuler avec remboursement | R5, R6, R7, R8 |
 | Bonus facultatif | Une règle de plus | B1 |
@@ -31,7 +31,7 @@ Un petit site existe déjà. Il n'a qu'**une seule page** : un formulaire de ré
 Le fichier `NOTES.md` contient un aide-mémoire (Flight, PDO, dates) et l'espace pour vos réponses.
 
 | Fichier ou dossier | Rôle |
-|---|---|
+| --- | --- |
 | `public/index.php` | Les routes Flight. Pour l'instant : seulement `GET /`. |
 | `views/accueil.php` | La page unique (formulaire + liste). Déjà prête. |
 | `src/Database.php` | Connexion à la base SQLite. Déjà prête. |
@@ -57,7 +57,7 @@ Le fichier `NOTES.md` contient un aide-mémoire (Flight, PDO, dates) et l'espace
 **Table `menus`**
 
 | code | libellé | prix d'un couvert |
-|---|---|---|
+| --- | --- | --- |
 | `classique` | riz, légumes et laoka | 3 000 Ar |
 | `zebu` | riz et romazava de zébu | 4 500 Ar |
 
@@ -133,7 +133,7 @@ Pour **chaque jour** de la période demandée :
 Date du jour : `2026-03-02` pour tous les cas.
 
 | N° | Cas | Entrée | Résultat attendu |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | N1-01 | R1 · Nom absent | client « » (champ laissé vide) ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 » | Refusé — R1 |
 | N1-02 | R1 · Nom fait seulement d'espaces | client « trois espaces » ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 » | Refusé — R1 |
 | N1-03 | R1 · Nom de 41 lettres | client « la lettre a répétée 41 fois » ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 » | Refusé — R1 |
@@ -170,7 +170,7 @@ Répondez en quelques phrases dans `NOTES.md`.
 ### Répartition du binôme (niveau 1)
 
 | Tâche | Contenu | Responsable | Relecture croisée |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | T1 | Route `POST /reserver` : lecture du formulaire, enregistrement avec montant 0, message de résultat | A | B |
 | T2 | R1 et R2 : validation des saisies et des dates | A | B |
 | T3 | R3 et R4 : délai et disponibilité | B | A |
@@ -218,7 +218,7 @@ Tous les prix sont des multiples de 500 : un calcul de 10 % en division entière
 **Exemple complet** (zébu, 21 couverts par jour, du 2026-03-04 au 2026-03-08, date du jour 2026-03-02) :
 
 | Étape | Calcul | Résultat |
-|---|---|---|
+| --- | --- | --- |
 | Repas | 21 couverts × 5 jours | 105 |
 | Base (R5) | 105 repas × 4 500 Ar | 472 500 Ar |
 | Écart | du 2026-03-02 au 2026-03-04 = 2 jours → majoration express | + 47 250 Ar |
@@ -232,7 +232,7 @@ Tous les prix sont des multiples de 500 : un calcul de 10 % en division entière
 Date du jour : `2026-03-02` pour tous les cas.
 
 | N° | Cas | Entrée | Résultat attendu |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | N2-01 | R5 · Prix de base, menu classique | client « Rakoto » ; menu classique ; couverts « 20 » ; du « 2026-04-10 » au « 2026-04-10 » | Accepté — montant 60 000 Ar |
 | N2-02 | R5 · Menu zébu sur 2 jours | client « Rakoto » ; menu zebu ; couverts « 10 » ; du « 2026-04-13 » au « 2026-04-14 » | Accepté — montant 90 000 Ar |
 | N2-03 | R5 · Début dans 5 jours : pas de majoration | client « Rakoto » ; menu classique ; couverts « 10 » ; du « 2026-03-07 » au « 2026-03-07 » | Accepté — montant 30 000 Ar |
@@ -250,7 +250,7 @@ Date du jour : `2026-03-02` pour tous les cas.
 Pour annuler une réservation, on indique son numéro et la date du jour. L'écart est le nombre de jours entre la date du jour et le **premier jour** de la réservation.
 
 | Écart | Remboursement |
-|---|---|
+| --- | --- |
 | 7 jours ou plus | 100 % du montant |
 | de 3 à 6 jours | 50 % du montant |
 | de 0 à 2 jours | 0 % |
@@ -267,7 +267,7 @@ Pour annuler une réservation, on indique son numéro et la date du jour. L'éca
 Chaque numéro de réservation ne peut être annulé qu'une fois : relancez `php bin/init-db.php` pour rejouer un cas. Le cas N2-14 utilise une autre date du jour, indiquée dans l'entrée.
 
 | N° | Cas | Entrée | Résultat attendu |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | N2-10 | R8 · 8 jours avant le début | annuler la réservation n° 1 ; date du jour « 2026-03-02 » | Accepté — remboursement 648 000 Ar (100 %) |
 | N2-11 | R8 · Limite : 7 jours avant le début | annuler la réservation n° 6 ; date du jour « 2026-03-02 » | Accepté — remboursement 120 000 Ar (100 %) |
 | N2-12 | R8 · 6 jours avant le début | annuler la réservation n° 7 ; date du jour « 2026-03-02 » | Accepté — remboursement 30 000 Ar (50 %) |
@@ -290,7 +290,7 @@ Répondez en quelques phrases dans `NOTES.md`.
 ### Répartition du binôme (niveau 2)
 
 | Tâche | Contenu | Responsable | Relecture croisée |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | T5 | R5, R6, R7 : calcul du montant (une fonction à part), enregistrement et message | B | A |
 | T6 | Route `POST /annuler/@id` et règle R8 | A | B |
 | T7 | Jeux d'essai du niveau 2 : chacun teste le code de l'autre. Réponses aux questions. | A et B | |
@@ -314,7 +314,7 @@ Répondez en quelques phrases dans `NOTES.md`.
 - Les réservations annulées ne bloquent pas.
 
 | N° | Cas | Entrée | Résultat attendu |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | B1-01 | B1 · Même client, périodes qui se chevauchent (un jour en commun) | client « Famille Randria » ; menu classique ; couverts « 5 » ; du « 2026-03-08 » au « 2026-03-09 » | Refusé — B1 |
 | B1-02 | B1 · Majuscules et minuscules ne changent rien | client « atelier SOA » ; menu classique ; couverts « 5 » ; du « 2026-03-08 » au « 2026-03-08 » | Refusé — B1 |
 | B1-03 | B1 · Même client, périodes qui ne se touchent pas | client « Famille Randria » ; menu classique ; couverts « 1 » ; du « 2026-03-15 » au « 2026-03-16 » | Accepté |
